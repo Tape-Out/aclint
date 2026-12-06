@@ -39,15 +39,31 @@ params:
     - 1
     - 8
 features:
+  profile:
+    type: choice
+    values:
+    - clint
+    - aclint
+    default: clint
   ssip:
     type: bool
     default: false
   mtimePause:
     type: bool
     default: false
+profiles:
+  by: profile
+  sets:
+    clint:
+      ssip: false
+      mtimePause: false
+    aclint:
+      ssip: true
+      mtimePause: false
 test:
   extra:
   - harts: 2
+    profile: aclint
     ssip: true
     mtimePause: true
 emit:

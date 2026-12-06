@@ -7,6 +7,7 @@ import AclintRegs::*;
 
 // 本包不认识任何总线：对外只给中立的 RegIf，接哪种总线由 wrap 或装配决定。
 typedef struct {
+  String profile;
   Bool ssip;
   Bool mtimePause;
 } AclintCfg;
@@ -39,7 +40,7 @@ module mkAclint#(AclintCfg cfg)(AclintIfc#(aw, dw, harts))
   Bit#(8) h8 = fromInteger(valueOf(harts));
   rule drive_id;
     r.arch_id_in(32'h0600_0012);
-    r.cap_in({ 22'h0, pack(cfg.mtimePause), pack(cfg.ssip), h8 });
+    r.cap_in({ 21'h0, pack(cfg.profile == "aclint"), pack(cfg.mtimePause), pack(cfg.ssip), h8 });
     r.version_in(32'h0001_0000);
   endrule
 

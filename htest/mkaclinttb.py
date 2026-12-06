@@ -9,10 +9,11 @@ cfg = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
 label = cfg.get("label", "")
 k = cfg.get("knobs", {})
 harts = int(k.get("harts", 1))
+profile = str(k.get("profile", "clint"))
 ssip = bool(k.get("ssip", False))
 mtime_pause = bool(k.get("mtimePause", False))
 
-cap_val = harts | ((1 if ssip else 0) << 8) | ((1 if mtime_pause else 0) << 9)
+cap_val = harts | ((1 if ssip else 0) << 8) | ((1 if mtime_pause else 0) << 9) | ((1 if profile == "aclint" else 0) << 10)
 
 CMP = 6
 second = harts >= 2
@@ -152,6 +153,7 @@ typedef enum {{ Setup, CheckArr, WaitTip, Msip, Torn, CheckTorn, {pause_phase}Id
 (* synthesize *)
 module mkAclint{label}Tb(Empty);
   AclintIfc#(16, 32, {harts}) d <- mkAclint(AclintCfg {{
+      profile: "{profile}",
       ssip: {"True" if ssip else "False"},
       mtimePause: {"True" if mtime_pause else "False"} }});
 
