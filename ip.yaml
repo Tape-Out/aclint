@@ -1,12 +1,12 @@
 name: aclint
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 kind: ip
 lang: bsv
 identity:
   slug: aclint-tapeout-bsv
   display_name: Core-local interrupts and timer
-  summary: CLINT and ACLINT from one module, selected by feature.
+  summary: CLINT and ACLINT from one module, with optional mtime pause control and self-discovery IDs.
   category: peripheral
   subcategories:
   - timer
@@ -42,13 +42,14 @@ features:
   ssip:
     type: bool
     default: false
-    area:
-      points:
-        '1': 12.6
-        '2': 76.16
-        '4': 112.56
-        '8': -127.68
-      per: harts
+  mtimePause:
+    type: bool
+    default: false
+test:
+  extra:
+  - harts: 2
+    ssip: true
+    mtimePause: true
 emit:
 - kind: bsv
   package: Aclint
@@ -64,58 +65,3 @@ emit:
 deps:
   hwcore: ^0.1
   amba: ^0.1
-area:
-  base:
-    points:
-      '1': 2552.2
-      '2': 3834.32
-      '4': 6403.04
-      '8': 11376.96
-    per: harts
-  margin: 0.046
-  model: points-additive
-  error:
-    bound: 0.049
-    sign: over
-    note: parameter curves stored as measured points, features added on top, 
-      then lifted by 0.046 so that no untested combination predicts under; the 
-      worst came in 4.10 percent under before the lift
-  measured:
-  - at:
-      harts: 1
-      ssip: false
-    um2: 2552.2
-  - at:
-      harts: 2
-      ssip: false
-    um2: 3834.32
-  - at:
-      harts: 4
-      ssip: false
-    um2: 6403.04
-  - at:
-      harts: 8
-      ssip: false
-    um2: 11376.96
-  - at:
-      harts: 1
-      ssip: true
-    um2: 2564.8
-  - at:
-      harts: 2
-      ssip: true
-    um2: 3910.48
-  - at:
-      harts: 4
-      ssip: true
-    um2: 6515.6
-  - at:
-      harts: 8
-      ssip: true
-    um2: 11249.28
-  corner:
-    tool: ecc
-    pdk: ics55
-    freq_mhz: 100
-    measured: '2026-09-10'
-    gen_digest: sha256:6d891b25ea69f241
